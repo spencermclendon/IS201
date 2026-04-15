@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hockey Game</title>
+    <link rel="stylesheet" href="css/mystyles.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            margin: 0;
+            padding: 10px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        nav {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.2);
+        }
+        nav a:hover {
+            background: rgba(255,255,255,0.4);
+            transform: translateY(-2px);
+        }
+        h1 {
+            text-align: center;
+            color: #FFD700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-size: 2.5rem;
+        }
+        .instructions {
+            text-align: center;
+            color: #87CEEB;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        .game-info {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        .game-info div {
+            text-align: center;
+            color: #32CD32;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .net {
+            width: 400px;
+            height: 300px;
+            background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+            border: 4px solid #333;
+            border-radius: 10px;
+            position: relative;
+            cursor: crosshair;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            grid-template-rows: repeat(7, 1fr);
+            gap: 2px;
+        }
+        .net::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 39px,
+                #333 39px,
+                #333 41px
+            ), repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 42px,
+                #333 42px,
+                #333 44px
+            );
+            pointer-events: none;
+        }
+        .goalie {
+            position: absolute;
+            width: 200px;
+            height: 160px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            pointer-events: none;
+            transition: none;
+        }
+        .goalie .head {
+            width: 50px;
+            height: 50px;
+            background: #ffcc80;
+            border-radius: 50%;
+            border: 3px solid #bf360c;
+            margin-bottom: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .goalie .body {
+            width: 80px;
+            height: 60px;
+            background: linear-gradient(45deg, #ff5722, #d84315);
+            border-radius: 20px 20px 10px 10px;
+            border: 4px solid #bf360c;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        .goalie .body::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            height: 20px;
+            background: linear-gradient(45deg, #ff5722, #d84315);
+            border-radius: 20px 20px 0 0;
+            border: 3px solid #bf360c;
+            border-bottom: none;
+        }
+        .goalie .legs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 5px;
+        }
+        .goalie .leg {
+            width: 20px;
+            height: 40px;
+            background: #333;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .message {
+            margin-top: 1rem;
+            font-size: 1.5rem;
+            color: #FF4500;
+            text-align: center;
+            min-height: 2rem;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 0.5rem;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+        .restart-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+        }
+        .restart-btn:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Resume</a></li>
+            <li><a href="fromscratch.html">Scratch</a></li>
+        </ul>
+    </nav>
+
+    <h1>Hockey Shooting Game</h1>
+
+    <div class="instructions">
+        Click anywhere in the net to shoot. Score 5 goals to win!
+    </div>
+
+    <div class="game-info">
+        <div>Score: <span id="score">0</span></div>
+        <div>Shots: <span id="shots">0</span></div>
+    </div>
+
+    <div class="net" id="net">
+        <div class="goalie" id="goalie">
+            <div class="head"></div>
+            <div class="body"></div>
+            <div class="legs">
+                <div class="leg"></div>
+                <div class="leg"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="message" id="message">Click anywhere in the net to shoot!</div>
+
+    <button id="restart" class="restart-btn">Restart Game</button>
+
+    <script>
+        let score = 0;
+        let shots = 0;
+        const net = document.getElementById('net');
+        const goalie = document.getElementById('goalie');
+        const scoreDisplay = document.getElementById('score');
+        const shotsDisplay = document.getElementById('shots');
+        const message = document.getElementById('message');
+
+        function moveGoalieTo(x, y) {
+            const goalieWidth = 200;
+            const goalieHeight = 160;
+            const maxX = net.clientWidth - goalieWidth;
+            const maxY = net.clientHeight - goalieHeight;
+            let newX = Math.max(0, Math.min(x - goalieWidth / 2, maxX));
+            let newY = Math.max(0, Math.min(y - goalieHeight / 2, maxY));
+            goalie.style.left = newX + 'px';
+            goalie.style.top = newY + 'px';
+        }
+
+        function moveGoalieRandom() {
+            const goalieWidth = 200;
+            const goalieHeight = 160;
+            const maxX = net.clientWidth - goalieWidth;
+            const maxY = net.clientHeight - goalieHeight;
+            const newX = Math.random() * maxX;
+            const newY = Math.random() * maxY;
+            goalie.style.left = newX + 'px';
+            goalie.style.top = newY + 'px';
+        }
+
+        function shoot(event) {
+            shots++;
+            shotsDisplay.textContent = shots;
+            const netRect = net.getBoundingClientRect();
+            const clickX = event.clientX - netRect.left;
+            const clickY = event.clientY - netRect.top;
+            const goalieRect = goalie.getBoundingClientRect();
+            const goalieX = goalieRect.left - netRect.left;
+            const goalieY = goalieRect.top - netRect.top;
+            const goalieWidth = 200;
+            const goalieHeight = 160;
+
+            let blocked = false;
+            if (clickX >= goalieX && clickX <= goalieX + goalieWidth &&
+                clickY >= goalieY && clickY <= goalieY + goalieHeight) {
+                blocked = true;
+                message.textContent = 'Blocked by the goalie! Try again.';
+                message.style.color = '#FF4500';
+            } else if (Math.random() < 0.5) {
+                blocked = true;
+                message.textContent = 'Anticipated block! Try again.';
+                message.style.color = '#FF4500';
+            }
+
+            if (!blocked) {
+                score++;
+                scoreDisplay.textContent = score;
+                if (score >= 5) {
+                    message.textContent = 'You win! Final Score: ' + score;
+                    message.style.color = 'green';
+                    net.style.pointerEvents = 'none';
+                } else {
+                    message.textContent = 'Goal! Score: ' + score;
+                    message.style.color = '#FF4500';
+                }
+                moveGoalieRandom();
+            } else {
+                moveGoalieTo(clickX, clickY);
+            }
+        }
+
+        net.addEventListener('click', shoot);
+
+        // Initialize goalie position
+        moveGoalieRandom();
+
+        const restartBtn = document.getElementById('restart');
+        restartBtn.addEventListener('click', () => {
+            score = 0;
+            shots = 0;
+            scoreDisplay.textContent = score;
+            shotsDisplay.textContent = shots;
+            message.textContent = 'Click anywhere in the net to shoot!';
+            message.style.color = '#FF4500';
+            net.style.pointerEvents = 'auto';
+            moveGoalieRandom();
+        });
+    </script>
+</body>
+</html>
